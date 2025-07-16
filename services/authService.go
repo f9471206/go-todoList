@@ -14,8 +14,6 @@ import (
 	"gorm.io/gorm"
 )
 
-var jwtSecret = []byte(config.JWTSecret)
-
 type AuthService struct {
 	ctx  context.Context
 	repo *repositories.AuthRepository
@@ -47,6 +45,9 @@ func (s *AuthService) Login(db *gorm.DB, account, password string) (string, erro
 		"user_id": user.ID,
 		"exp":     time.Now().Add(time.Hour * 24).Unix(), // 24小時過期
 	})
+
+	var jwtSecret = []byte(config.JWTSecret)
+	fmt.Printf("Generated token for user %d: %s\n", user.ID, string(jwtSecret))
 
 	tokenString, err := token.SignedString(jwtSecret)
 	if err != nil {

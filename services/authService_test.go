@@ -4,6 +4,7 @@ import (
 	"context"
 	"regexp"
 	"testing"
+	"todolist/config"
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/golang-jwt/jwt/v4"
@@ -55,6 +56,7 @@ func TestLogin_Success(t *testing.T) {
 	assert.NotEmpty(t, token)
 
 	// 檢查 JWT 格式與內容
+	var jwtSecret = []byte(config.JWTSecret)
 	parsed, err := jwt.Parse(token, func(token *jwt.Token) (interface{}, error) {
 		return jwtSecret, nil
 	})
